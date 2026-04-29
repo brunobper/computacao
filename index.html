@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia de Estudos — Introdução à Computação</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #131929;
+    --surface2: #1a2235;
+    --border: #243050;
+    --accent: #00e5ff;
+    --accent2: #ff6b35;
+    --accent3: #a855f7;
+    --accent4: #22d3a5;
+    --text: #e2e8f0;
+    --muted: #7a8ba8;
+    --highlight: #ffd93d;
+    --danger: #ff4d6d;
+    --success: #00e5a0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #0b0f1a 0%, #0f1e3d 50%, #0b0f1a 100%);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(0,229,255,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(168,85,247,0.08) 0%, transparent 60%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.3);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    padding: 0.3rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 0%, var(--accent) 50%, var(--accent3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 540px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+  .toc-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    position: relative;
+  }
+  .toc-pills a {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 0.4rem;
+    transition: all 0.2s;
+    font-family: 'Space Mono', monospace;
+  }
+  .toc-pills a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc-pills a.hot { border-color: var(--accent2); color: var(--accent2); background: rgba(255,107,53,0.08); }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,15,26,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 2rem;
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-family: 'Space Mono', monospace;
+    white-space: nowrap;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.3rem;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--accent); background: rgba(0,229,255,0.05); }
+  nav a.hot { color: var(--accent2); }
+
+  /* ===== LAYOUT ===== */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+  .chapter { padding: 3rem 0; border-bottom: 1px solid var(--border); }
+  .chapter:last-of-type { border-bottom: none; }
+
+  /* ===== CHAPTER HEADER ===== */
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .chapter-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.2);
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.3rem;
+    white-space: nowrap;
+  }
+  .chapter-num.orange { color: var(--accent2); background: rgba(255,107,53,0.08); border-color: rgba(255,107,53,0.2); }
+  .chapter-num.purple { color: var(--accent3); background: rgba(168,85,247,0.08); border-color: rgba(168,85,247,0.2); }
+  .chapter-num.green { color: var(--accent4); background: rgba(34,211,165,0.08); border-color: rgba(34,211,165,0.2); }
+  .chapter h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(0,229,255,0.2); }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card h3.orange { color: var(--accent2); }
+  .card h3.purple { color: var(--accent3); }
+  .card h3.green { color: var(--accent4); }
+  .card h3.yellow { color: var(--highlight); }
+  .card p, .card li { color: #b0bdd4; font-size: 0.95rem; }
+  .card ul { padding-left: 1.2rem; }
+  .card li { margin-bottom: 0.3rem; }
+
+  /* ===== CODE / MONO ===== */
+  .mono {
+    font-family: 'Space Mono', monospace;
+    background: rgba(0,229,255,0.06);
+    border: 1px solid rgba(0,229,255,0.15);
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.85em;
+    color: var(--accent);
+  }
+  pre {
+    font-family: 'Space Mono', monospace;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    padding: 1.2rem 1.4rem;
+    font-size: 0.85rem;
+    overflow-x: auto;
+    color: #c8d8f0;
+    margin: 1rem 0;
+    line-height: 1.8;
+  }
+  pre .c { color: var(--muted); }
+  pre .h { color: var(--highlight); }
+  pre .a { color: var(--accent); }
+  pre .g { color: var(--success); }
+  pre .r { color: var(--danger); }
+  pre .o { color: var(--accent2); }
+  pre .p { color: var(--accent3); }
+
+  /* ===== TABLES ===== */
+  .table-wrap { overflow-x: auto; margin: 1rem 0; border-radius: 0.6rem; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(36,48,80,0.5);
+    font-size: 0.88rem;
+    color: #b0bdd4;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(0,229,255,0.03); }
+
+  /* ===== CALLOUT ===== */
+  .callout {
+    border-radius: 0.6rem;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .callout.info { background: rgba(0,229,255,0.06); border: 1px solid rgba(0,229,255,0.2); }
+  .callout.warn { background: rgba(255,211,61,0.06); border: 1px solid rgba(255,211,61,0.2); }
+  .callout.danger { background: rgba(255,77,109,0.06); border: 1px solid rgba(255,77,109,0.2); }
+  .callout.success { background: rgba(0,229,160,0.06); border: 1px solid rgba(0,229,160,0.2); }
+  .callout-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.05rem; }
+  .callout p { font-size: 0.9rem; color: #b0bdd4; margin: 0; }
+  .callout strong { color: #fff; }
+
+  /* ===== SOLVED EXERCISE ===== */
+  .exercise {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    margin: 1.25rem 0;
+    overflow: hidden;
+  }
+  .exercise-header {
+    background: rgba(0,229,255,0.05);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .exercise-header span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .exercise-header .tag {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.6rem;
+    background: rgba(0,229,255,0.1);
+    border-radius: 1rem;
+  }
+  .exercise-body { padding: 1.25rem; }
+  .exercise-body .question { color: #fff; font-weight: 500; margin-bottom: 1rem; }
+  .step-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+    margin-top: 1rem;
+  }
+  .answer-box {
+    background: rgba(0,229,160,0.06);
+    border: 1px solid rgba(0,229,160,0.25);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--success);
+    margin-top: 0.5rem;
+  }
+
+  /* ===== LOGIC OPS SECTION ===== */
+  .ops-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0;
+  }
+  .op-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    text-align: center;
+    transition: all 0.25s;
+  }
+  .op-card:hover { transform: translateY(-3px); }
+  .op-card.and { border-top: 3px solid var(--accent); }
+  .op-card.or  { border-top: 3px solid var(--accent2); }
+  .op-card.xor { border-top: 3px solid var(--accent3); }
+  .op-card.not { border-top: 3px solid var(--highlight); }
+  .op-symbol { font-size: 2rem; font-weight: 900; font-family: 'Space Mono', monospace; margin-bottom: 0.5rem; }
+  .op-card.and .op-symbol { color: var(--accent); }
+  .op-card.or  .op-symbol { color: var(--accent2); }
+  .op-card.xor .op-symbol { color: var(--accent3); }
+  .op-card.not .op-symbol { color: var(--highlight); }
+  .op-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
+  .op-rule { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.5rem; }
+  .op-use { font-size: 0.78rem; color: var(--text); background: var(--surface); border-radius: 0.4rem; padding: 0.5rem; }
+
+  .hot-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent2), #ff3d6b);
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 1rem;
+    letter-spacing: 0.05em;
+    vertical-align: middle;
+    margin-left: 0.5rem;
+  }
+
+  /* ===== TRUTH TABLE ===== */
+  .truth-table th { text-align: center; }
+  .truth-table td { text-align: center; font-family: 'Space Mono', monospace; }
+  .truth-table .t1 { color: var(--success); }
+  .truth-table .t0 { color: var(--muted); }
+
+  /* ===== MASK DEMO ===== */
+  .mask-demo {
+    background: var(--surface2);
+    border-radius: 0.6rem;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    border: 1px solid var(--border);
+  }
+  .mask-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.88rem;
+  }
+  .mask-label { color: var(--muted); width: 80px; font-size: 0.75rem; }
+  .bit { display: inline-block; width: 22px; text-align: center; }
+  .bit.b1 { color: var(--success); }
+  .bit.b0 { color: #3a4a6a; }
+  .bit.r1 { color: var(--accent); font-weight: 700; }
+  .bit.r0 { color: #3a4a6a; }
+  .op-label { color: var(--accent2); font-size: 0.8rem; width: 30px; }
+  .divider-row { border-top: 1px solid var(--border); margin: 0.4rem 0; }
+
+  /* ===== QUIZ ===== */
+  #quiz { background: var(--surface); padding: 3rem 0; border-top: 1px solid var(--border); }
+  .quiz-header { text-align: center; margin-bottom: 2rem; }
+  .quiz-header h2 { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
+  .quiz-header p { color: var(--muted); font-size: 0.9rem; }
+  .quiz-q {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .quiz-q.correct { border-color: var(--success); background: rgba(0,229,160,0.04); }
+  .quiz-q.wrong { border-color: var(--danger); background: rgba(255,77,109,0.04); }
+  .quiz-num { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--muted); margin-bottom: 0.6rem; }
+  .quiz-text { font-weight: 500; color: #fff; margin-bottom: 1rem; font-size: 0.95rem; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 0.5rem; }
+  .quiz-opt {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.65rem 1rem;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: #b0bdd4;
+    transition: all 0.15s;
+    text-align: left;
+    font-family: inherit;
+  }
+  .quiz-opt:hover { border-color: var(--accent); color: var(--text); background: rgba(0,229,255,0.04); }
+  .quiz-opt.selected-correct { border-color: var(--success); color: var(--success); background: rgba(0,229,160,0.08); }
+  .quiz-opt.selected-wrong { border-color: var(--danger); color: var(--danger); background: rgba(255,77,109,0.08); }
+  .quiz-opt.show-correct { border-color: var(--success); color: var(--success); background: rgba(0,229,160,0.05); }
+  .quiz-opt:disabled { cursor: not-allowed; }
+  .quiz-feedback { margin-top: 0.75rem; font-size: 0.85rem; padding: 0.6rem 0.9rem; border-radius: 0.4rem; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(0,229,160,0.08); color: var(--success); border: 1px solid rgba(0,229,160,0.2); }
+  .quiz-feedback.nok { background: rgba(255,77,109,0.08); color: var(--danger); border: 1px solid rgba(255,77,109,0.2); }
+  #quiz-score {
+    text-align: center;
+    padding: 2rem;
+    display: none;
+    font-family: 'Space Mono', monospace;
+  }
+  #quiz-score h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .btn-quiz {
+    display: block;
+    margin: 2rem auto 0;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 0.8rem 2.5rem;
+    border-radius: 0.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .btn-quiz:hover { opacity: 0.85; }
+  .btn-restart {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 0.65rem 1.8rem;
+    border-radius: 0.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.2s;
+  }
+  .btn-restart:hover { background: rgba(0,229,255,0.08); }
+
+  /* ===== GRID 2COL ===== */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  @media(max-width:600px) { .grid2 { grid-template-columns: 1fr; } .ops-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-bar { height: 3px; background: var(--border); border-radius: 2px; margin-bottom: 0.3rem; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); transition: width 0.4s; }
+
+  /* ===== FORMULA BOX ===== */
+  .formula {
+    background: var(--surface2);
+    border: 1px dashed var(--accent);
+    border-radius: 0.6rem;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    color: var(--accent);
+    margin: 1rem 0;
+  }
+
+  /* ===== SECTION DIVIDER ===== */
+  .sdiv {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 1.5rem 0;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-family: 'Space Mono', monospace;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📚 GUIA DE ESTUDOS · INTRODUÇÃO À COMPUTAÇÃO</div>
+  <h1>Arrebenta na Prova</h1>
+  <p>Tudo que você precisa saber nos capítulos 2, 3, 4 e 5 — com exemplos resolvidos e quiz no final.</p>
+  <div class="toc-pills">
+    <a href="#cap2">Cap 2 · Bases & Conversões</a>
+    <a href="#cap3">Cap 3 · Armazenamento</a>
+    <a href="#cap4" class="hot">🔥 Cap 4 · Operações (AND/OR/XOR)</a>
+    <a href="#cap5">Cap 5 · Organização</a>
+    <a href="#quiz">🎯 Quiz Final</a>
+  </div>
+</div>
+
+<!-- NAV STICKY -->
+<nav>
+  <a href="#cap2">Cap 2</a>
+  <a href="#cap3">Cap 3</a>
+  <a href="#cap4" class="hot">🔥 Cap 4</a>
+  <a href="#cap5">Cap 5</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<div class="container">
+
+<!-- ================================================================
+     CAPÍTULO 2 — REPRESENTAÇÃO DE DADOS E CONVERSÕES
+     ================================================================ -->
+<div class="chapter" id="cap2">
+  <div class="chapter-header">
+    <span class="chapter-num">CAP 2</span>
+    <h2>Representação de Dados e Conversões</h2>
+  </div>
+
+  <div class="card">
+    <h3>🔢 Sistemas Posicionais e Bases</h3>
+    <p>Em sistemas posicionais, o <strong>valor de um dígito depende da sua posição</strong>. Cada posição representa uma potência da base.</p>
+    <div class="sdiv"></div>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Base</th><th>Nome</th><th>Dígitos usados</th><th>Exemplo</th></tr>
+        <tr><td><span class="mono">10</span></td><td>Decimal</td><td>0–9</td><td>247<sub>10</sub></td></tr>
+        <tr><td><span class="mono">2</span></td><td>Binário</td><td>0–1</td><td>11110111<sub>2</sub></td></tr>
+        <tr><td><span class="mono">8</span></td><td>Octal</td><td>0–7</td><td>367<sub>8</sub></td></tr>
+        <tr><td><span class="mono">16</span></td><td>Hexadecimal</td><td>0–9, A–F</td><td>F7<sub>16</sub></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📐 Valor Máximo</h3>
+    <p>Para um número com <strong>k dígitos</strong> na base <strong>b</strong>:</p>
+    <div class="formula">N<sub>máx</sub> = b<sup>k</sup> − 1</div>
+    <p>Exemplos: 4 bits binários → 2⁴ − 1 = <strong>15</strong> &nbsp;|&nbsp; 2 dígitos hex → 16² − 1 = <strong>255</strong></p>
+  </div>
+
+  <div class="card">
+    <h3>🔄 Conversões</h3>
+    <p><strong>Decimal → Outra base:</strong> Divisões sucessivas pela base destino; os restos de baixo para cima formam o número.</p>
+    <p><strong>Binário ↔ Hexadecimal:</strong> Agrupa-se de <strong>4 em 4</strong> bits (da direita para a esquerda).</p>
+    <p><strong>Binário ↔ Octal:</strong> Agrupa-se de <strong>3 em 3</strong> bits.</p>
+  </div>
+
+  <!-- Exercícios Resolvidos -->
+  <div class="exercise">
+    <div class="exercise-header">
+      <span>EXERCÍCIO RESOLVIDO 01</span>
+      <span class="tag">Decimal → Binário</span>
+    </div>
+    <div class="exercise-body">
+      <p class="question">Converta 45<sub>10</sub> para binário.</p>
+      <div class="step-label">DIVISÕES SUCESSIVAS POR 2:</div>
+<pre>45 ÷ 2 = 22  <span class="c">resto</span> <span class="h">1</span>  ← bit menos significativo
+22 ÷ 2 = 11  <span class="c">resto</span> <span class="h">0</span>
+11 ÷ 2 =  5  <span class="c">resto</span> <span class="h">1</span>
+ 5 ÷ 2 =  2  <span class="c">resto</span> <span class="h">1</span>
+ 2 ÷ 2 =  1  <span class="c">resto</span> <span class="h">0</span>
+ 1 ÷ 2 =  0  <span class="c">resto</span> <span class="h">1</span>  ← bit mais significativo
+
+Lendo os restos de baixo para cima:  101101</pre>
+      <div class="answer-box">✅ 45₁₀ = 101101₂</div>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span>EXERCÍCIO RESOLVIDO 02</span>
+      <span class="tag">Binário → Hex</span>
+    </div>
+    <div class="exercise-body">
+      <p class="question">Converta 10111011<sub>2</sub> para hexadecimal.</p>
+      <div class="step-label">AGRUPANDO DE 4 EM 4 (da direita):</div>
+<pre><span class="h">1011</span> <span class="a">1011</span>
+<span class="h">  B</span>  <span class="a">  B</span>   ← (1011 = 11 = B em hex)</pre>
+      <div class="answer-box">✅ 10111011₂ = BB₁₆</div>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span>EXERCÍCIO RESOLVIDO 03</span>
+      <span class="tag">Binário → Octal</span>
+    </div>
+    <div class="exercise-body">
+      <p class="question">Converta 101110<sub>2</sub> para octal.</p>
+      <div class="step-label">AGRUPANDO DE 3 EM 3 (da direita, completa com 0 à esquerda se necessário):</div>
+<pre><span class="h">101</span> <span class="a">110</span>
+<span class="h">  5</span> <span class="a">  6</span></pre>
+      <div class="answer-box">✅ 101110₂ = 56₈</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     CAPÍTULO 3 — ARMAZENAMENTO DE DADOS
+     ================================================================ -->
+<div class="chapter" id="cap3">
+  <div class="chapter-header">
+    <span class="chapter-num orange">CAP 3</span>
+    <h2>Armazenamento de Dados</h2>
+  </div>
+
+  <div class="card">
+    <h3 class="orange">💾 Padrão Binário</h3>
+    <p>Todo dado (números, texto, áudio, imagem, vídeo) é armazenado como <strong>padrões de bits</strong>. A unidade básica é o <strong>byte (8 bits)</strong>. O computador não distingue o tipo pelo padrão — apenas pelo contexto de uso.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 class="orange">Inteiros Sem Sinal</h3>
+      <ul>
+        <li>Representam apenas números ≥ 0</li>
+        <li>Com 8 bits: 0 a 255</li>
+        <li>Com n bits: 0 a 2ⁿ − 1</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="orange">Sinal-Magnitude</h3>
+      <ul>
+        <li>Bit mais à esquerda = sinal (<span class="mono">0</span> positivo, <span class="mono">1</span> negativo)</li>
+        <li>Demais bits = valor absoluto</li>
+        <li>Problema: <strong>dois zeros</strong> (+0 e −0)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="orange">🔁 Complemento de Dois (padrão moderno)</h3>
+    <p>Resolve o problema dos dois zeros. Como obter:</p>
+    <div class="callout info">
+      <span class="callout-icon">💡</span>
+      <p><strong>Método fácil:</strong> Inverta todos os bits (NOT) e some 1 ao resultado.</p>
+    </div>
+    <div class="exercise">
+      <div class="exercise-header">
+        <span>EXEMPLO</span><span class="tag">Complemento de 2</span>
+      </div>
+      <div class="exercise-body">
+        <p class="question">Represente −13 em complemento de dois (8 bits).</p>
+<pre>+13  =  <span class="h">0000 1101</span>
+Inverter: <span class="a">1111 0010</span>
+Somar 1:  <span class="g">1111 0011</span>  ← este é −13</pre>
+        <div class="answer-box">✅ −13₁₀ = 11110011₂ (complemento de 2, 8 bits)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="orange">⚠️ Overflow</h3>
+    <p>Ocorre quando o resultado de um cálculo excede a capacidade de bits disponível. Os bits excedentes são descartados, gerando um resultado errado — e possivelmente com sinal invertido.</p>
+    <div class="callout danger">
+      <span class="callout-icon">🔴</span>
+      <p><strong>Regra de detecção:</strong> Em complemento de dois, overflow ocorre quando os carries (transporte) dos dois bits mais significativos são diferentes.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="orange">🌊 Ponto Flutuante IEEE 754</h3>
+    <p>Representa números reais com 3 campos:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Campo</th><th>Precisão Simples (32 bits)</th><th>Função</th></tr>
+        <tr><td>Sinal (S)</td><td>1 bit</td><td>0=positivo, 1=negativo</td></tr>
+        <tr><td>Expoente</td><td>8 bits (Bias = 127)</td><td>Valor armazenado = expoente real + 127</td></tr>
+        <tr><td>Mantissa</td><td>23 bits</td><td>Parte fracionária; assume-se "1." implícito</td></tr>
+      </table>
+    </div>
+    <div class="callout info">
+      <span class="callout-icon">📌</span>
+      <p><strong>Normalização:</strong> O número é escrito na forma <strong>1.xxx × 2ⁿ</strong>. O "1." é implícito e não ocupa espaço.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="orange">📝 Multimídia</h3>
+    <ul>
+      <li><strong>Texto:</strong> ASCII (128 caracteres, 7 bits) ou Unicode (até 1 milhão+, multicultural)</li>
+      <li><strong>Áudio:</strong> Amostragem (coleta amostras em intervalos) → Quantização (atribui valor numérico) → Codificação (converte para bits)</li>
+      <li><strong>Imagem Bitmap:</strong> Grade de pixels, cada pixel com valor de cor (ex: RGB)</li>
+      <li><strong>Imagem Vetorial:</strong> Fórmulas matemáticas → escalável sem perda de qualidade</li>
+      <li><strong>Vídeo:</strong> Sequência de frames (quadros) no tempo</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================================================================
+     CAPÍTULO 4 — OPERAÇÕES SOBRE DADOS (FOCO EXTRA)
+     ================================================================ -->
+<div class="chapter" id="cap4">
+  <div class="chapter-header">
+    <span class="chapter-num purple">CAP 4</span>
+    <h2>Operações sobre Dados <span class="hot-badge">🔥 PROVA</span></h2>
+  </div>
+
+  <div class="callout warn">
+    <span class="callout-icon">⚡</span>
+    <p><strong>Atenção especial:</strong> O professor disse que haverá uma questão sobre reorganizar sequências com AND, OR ou XOR. Esta seção cobre tudo isso em detalhes com exemplos práticos.</p>
+  </div>
+
+  <!-- OPERAÇÕES LÓGICAS -->
+  <div class="card">
+    <h3 class="purple">🧠 As 4 Operações Lógicas</h3>
+    <p>Operam bit a bit sobre padrões binários. Cada bit do resultado depende apenas dos bits na mesma posição dos operandos.</p>
+  </div>
+
+  <div class="ops-grid">
+    <div class="op-card and">
+      <div class="op-symbol">AND</div>
+      <div class="op-name">E lógico</div>
+      <div class="op-rule">Resultado é 1 <strong>somente</strong> quando ambos são 1</div>
+      <div class="op-use">🎯 Usar para: <strong>LIMPAR bits</strong> (zerar posições específicas)</div>
+    </div>
+    <div class="op-card or">
+      <div class="op-symbol">OR</div>
+      <div class="op-name">OU lógico</div>
+      <div class="op-rule">Resultado é 1 quando <strong>pelo menos um</strong> é 1</div>
+      <div class="op-use">🎯 Usar para: <strong>MARCAR/SETAR bits</strong> (ligar posições específicas)</div>
+    </div>
+    <div class="op-card xor">
+      <div class="op-symbol">XOR</div>
+      <div class="op-name">OU exclusivo</div>
+      <div class="op-rule">Resultado é 1 quando os bits são <strong>diferentes</strong></div>
+      <div class="op-use">🎯 Usar para: <strong>INVERTER/ALTERNAR bits</strong> específicos</div>
+    </div>
+    <div class="op-card not">
+      <div class="op-symbol">NOT</div>
+      <div class="op-name">NÃO lógico</div>
+      <div class="op-rule">Inverte <strong>todos</strong> os bits: 0→1, 1→0</div>
+      <div class="op-use">🎯 Usar para: <strong>COMPLEMENTAR</strong> um padrão</div>
+    </div>
+  </div>
+
+  <!-- TABELA VERDADE -->
+  <div class="card">
+    <h3 class="purple">📊 Tabela Verdade Completa</h3>
+    <div class="table-wrap">
+      <table class="truth-table">
+        <tr><th>A</th><th>B</th><th>A AND B</th><th>A OR B</th><th>A XOR B</th><th>NOT A</th></tr>
+        <tr><td class="t0">0</td><td class="t0">0</td><td class="t0">0</td><td class="t0">0</td><td class="t0">0</td><td class="t1">1</td></tr>
+        <tr><td class="t0">0</td><td class="t1">1</td><td class="t0">0</td><td class="t1">1</td><td class="t1">1</td><td class="t1">1</td></tr>
+        <tr><td class="t1">1</td><td class="t0">0</td><td class="t0">0</td><td class="t1">1</td><td class="t1">1</td><td class="t0">0</td></tr>
+        <tr><td class="t1">1</td><td class="t1">1</td><td class="t1">1</td><td class="t1">1</td><td class="t0">0</td><td class="t0">0</td></tr>
+      </table>
+    </div>
+    <div class="callout success">
+      <span class="callout-icon">✨</span>
+      <p><strong>Macete do XOR:</strong> bits iguais → 0 | bits diferentes → 1. É como um "detector de diferença".</p>
+    </div>
+  </div>
+
+  <!-- MÁSCARAS -->
+  <div class="card">
+    <h3 class="purple">🎭 Máscaras Binárias — O Segredo das Questões</h3>
+    <p>Uma <strong>máscara</strong> é um padrão binário usado com AND, OR ou XOR para manipular bits específicos de outro padrão. Saber <strong>quando usar cada operação</strong> é o coração da questão da prova.</p>
+
+    <div class="sdiv"></div>
+
+    <p><strong style="color: var(--accent);">AND → LIMPAR bits (zerar)</strong></p>
+    <p style="font-size:0.88rem; color: var(--muted); margin-bottom:0.5rem;">Coloque <span class="mono">0</span> na máscara nas posições que quer zerar. <span class="mono">1</span> nas demais (preserva).</p>
+    <div class="mask-demo">
+      <div class="mask-row"><span class="mask-label">Dado:</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span></div>
+      <div class="mask-row"><span class="mask-label op-label">AND</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span style="color:var(--muted); font-size:0.75rem; margin-left:0.5rem;">← máscara: zera os 4 bits da direita</span></div>
+      <div class="divider-row"></div>
+      <div class="mask-row"><span class="mask-label">Resultado:</span><span class="bit r1">1</span><span class="bit r1">1</span><span class="bit r1">1</span><span class="bit r1">1</span><span class="bit r0">0</span><span class="bit r0">0</span><span class="bit r0">0</span><span class="bit r0">0</span></div>
+    </div>
+
+    <div class="sdiv"></div>
+
+    <p><strong style="color: var(--accent2);">OR → MARCAR bits (ligar/setar)</strong></p>
+    <p style="font-size:0.88rem; color: var(--muted); margin-bottom:0.5rem;">Coloque <span class="mono">1</span> na máscara nas posições que quer ligar. <span class="mono">0</span> nas demais (preserva).</p>
+    <div class="mask-demo">
+      <div class="mask-row"><span class="mask-label">Dado:</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span></div>
+      <div class="mask-row"><span class="mask-label op-label">OR</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span><span style="color:var(--muted); font-size:0.75rem; margin-left:0.5rem;">← máscara: liga os 4 bits da direita</span></div>
+      <div class="divider-row"></div>
+      <div class="mask-row"><span class="mask-label">Resultado:</span><span class="bit r1">1</span><span class="bit r0">0</span><span class="bit r1">1</span><span class="bit r0">0</span><span class="bit r1">1</span><span class="bit r1">1</span><span class="bit r1">1</span><span class="bit r1">1</span></div>
+    </div>
+
+    <div class="sdiv"></div>
+
+    <p><strong style="color: var(--accent3);">XOR → INVERTER bits (alternar)</strong></p>
+    <p style="font-size:0.88rem; color: var(--muted); margin-bottom:0.5rem;">Coloque <span class="mono">1</span> nas posições que quer inverter. <span class="mono">0</span> nas demais (preserva).</p>
+    <div class="mask-demo">
+      <div class="mask-row"><span class="mask-label">Dado:</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b0">0</span></div>
+      <div class="mask-row"><span class="mask-label op-label">XOR</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b0">0</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span><span class="bit b1">1</span><span style="color:var(--muted); font-size:0.75rem; margin-left:0.5rem;">← máscara: inverte os 4 bits da direita</span></div>
+      <div class="divider-row"></div>
+      <div class="mask-row"><span class="mask-label">Resultado:</span><span class="bit r1">1</span><span class="bit r0">0</span><span class="bit r1">1</span><span class="bit r0">0</span><span class="bit r0">0</span><span class="bit r1">1</span><span class="bit r0">0</span><span class="bit r1">1</span></div>
+    </div>
+  </div>
+
+  <!-- QUANDO USAR CADA UM -->
+  <div class="card">
+    <h3 class="purple">🚦 Quando Usar Cada Operação — Resumo Rápido</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Operação</th><th>Objetivo</th><th>Máscara: bits a alterar</th><th>Máscara: bits a preservar</th></tr>
+        <tr><td style="color:var(--accent);">AND</td><td>Zerar (limpar) bits</td><td>Coloque <strong>0</strong></td><td>Coloque <strong>1</strong></td></tr>
+        <tr><td style="color:var(--accent2);">OR</td><td>Setar (ligar) bits</td><td>Coloque <strong>1</strong></td><td>Coloque <strong>0</strong></td></tr>
+        <tr><td style="color:var(--accent3);">XOR</td><td>Inverter (alternar) bits</td><td>Coloque <strong>1</strong></td><td>Coloque <strong>0</strong></td></tr>
+      </table>
+    </div>
+    <div class="callout warn">
+      <span class="callout-icon">⚠️</span>
+      <p><strong>AND vs XOR:</strong> A diferença entre OR e XOR é que OR liga o bit independentemente do valor atual. XOR inverte — se era 1 vira 0, se era 0 vira 1.</p>
+    </div>
+  </div>
+
+  <!-- EXERCÍCIOS DE MÁSCARA -->
+  <div class="exercise">
+    <div class="exercise-header">
+      <span>EXERCÍCIO DE MÁSCARA 01</span><span class="tag">AND — Limpar</span>
+    </div>
+    <div class="exercise-body">
+      <p class="question">Você tem o byte <strong>10110101</strong> e quer zerar os 3 bits mais à direita (bits 0, 1, 2). Qual operação e máscara usar? Qual o resultado?</p>
+      <div class="step-label">PASSO 1: IDENTIFICAR A OPERAÇÃO</div>
+      <p style="color:#b0bdd4; font-size:0.9rem;">Queremos <strong>zerar</strong> bits → usamos <strong>AND</strong>. Na máscara, colocamos 0 onde queremos zerar e 1 onde queremos preservar.</p>
+      <div class="step-label">PASSO 2: MONTAR A MÁSCARA</div>
+<pre>Posições:  7 6 5 4 3 2 1 0
+Dado:      <span class="h">1 0 1 1 0 1 0 1</span>
+Máscara:   <span class="a">1 1 1 1 1 0 0 0</span>  ← 0 nos bits 2,1,0</pre>
+      <div class="step-label">PASSO 3: APLICAR AND</div>
+<pre>  <span class="h">1 0 1 1 0 1 0 1</span>   (dado)
+AND
+  <span class="a">1 1 1 1 1 0 0 0</span>   (máscara = F8h)
+= <span class="g">1 0 1 1 0 0 0 0</span>   (resultado)</pre>
+      <div class="answer-box">✅ Resultado: 10110000 — os 3 bits da direita foram zerados</div>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span>EXERCÍCIO DE MÁSCARA 02</span><span class="tag">OR — Marcar</span>
+    </div>
+    <div class="exercise-body">
+      <p class="question">Você tem o byte <strong>10100010</strong> e quer garantir que os bits 0 e 3 estejam em 1. Qual operação e máscara usar?</p>
+      <div class="step-label">RACIOCÍNIO</div>
+      <p style="color:#b0bdd4; font-size:0.9rem;">Queremos <strong>setar/ligar</strong> bits específicos → usamos <strong>OR</strong>. Na máscara, 1 nas posições que queremos ligar, 0 nas demais.</p>
+<pre>Dado:      <span class="h">1 0 1 0 0 0 1 0</span>
+Máscara:   <span class="a">0 0 0 0 1 0 0 1</span>  ← bits 3 e 0 = 1
+OR
+= <span class="g">1 0 1 0 1 0 1 1</span></pre>
+      <div class="answer-box">✅ Resultado: 10101011 — bits 0 e 3 garantidamente em 1</div>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span>EXERCÍCIO DE MÁSCARA 03</span><span class="tag">XOR — Inverter</span>
+    </div>
+    <div class="exercise-body">
+      <p class="question">Você tem o byte <strong>11001010</strong> e quer inverter os 4 bits da direita. Qual operação e máscara usar?</p>
+<pre>Dado:      <span class="h">1 1 0 0 1 0 1 0</span>
+Máscara:   <span class="a">0 0 0 0 1 1 1 1</span>  ← 1 nas posições a inverter
+XOR
+= <span class="g">1 1 0 0 0 1 0 1</span></pre>
+      <div class="callout info" style="margin-top:0.8rem;">
+        <span class="callout-icon">💡</span>
+        <p>Note: 1 XOR 1 = 0, 0 XOR 1 = 1, e os 4 bits da esquerda (XOR com 0) ficam inalterados.</p>
+      </div>
+      <div class="answer-box">✅ Resultado: 11000101 — os 4 bits da direita foram invertidos</div>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header">
+      <span>EXERCÍCIO CLÁSSICO DE PROVA</span><span class="tag">Identificar a operação</span>
+    </div>
+    <div class="exercise-body">
+      <p class="question">Dado: <strong>10110110</strong> | Resultado: <strong>10110000</strong><br>Que operação e máscara foram aplicadas?</p>
+      <div class="step-label">ANÁLISE BIT A BIT:</div>
+<pre>Dado:      <span class="h">1 0 1 1 0 1 1 0</span>
+Resultado: <span class="g">1 0 1 1 0 0 0 0</span>
+Diferença:             <span class="r">^ ^</span>     ← bits 2 e 1 foram zerados (1→0)</pre>
+      <div class="step-label">CONCLUSÃO:</div>
+      <p style="color:#b0bdd4;font-size:0.9rem;">Bits foram <strong>zerados</strong> → operação <strong>AND</strong> com máscara <span class="mono">11111100</span> (0 nas posições 2 e 1).</p>
+      <div class="answer-box">✅ AND com máscara 11111100</div>
+    </div>
+  </div>
+
+  <!-- DESLOCAMENTOS -->
+  <div class="sdiv"></div>
+  <div class="card">
+    <h3 class="purple">↔️ Operações de Deslocamento</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Tipo</th><th>Descrição</th><th>Insere...</th><th>Efeito</th></tr>
+        <tr><td style="color:var(--accent);">Lógico</td><td>Desloca todos os bits</td><td>0 nas pontas</td><td>Sem semântica numérica</td></tr>
+        <tr><td style="color:var(--accent2);">Circular</td><td>Rotaciona os bits</td><td>Bit que sai entra pelo outro lado</td><td>Nenhum bit é perdido</td></tr>
+        <tr><td style="color:var(--accent3);">Aritmético</td><td>Preserva o sinal</td><td>Copia do bit de sinal (à esquerda)</td><td>Deslocamento direita = ÷2 | Esquerda = ×2</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ARITMÉTICA -->
+  <div class="card">
+    <h3 class="purple">➕ Aritmética com Complemento de Dois</h3>
+    <p>O processador <strong>sempre usa adição</strong>, mesmo para subtrações. Para fazer A − B, o processador calcula A + (−B), onde −B é obtido pelo complemento de dois de B.</p>
+    <div class="callout warn">
+      <span class="callout-icon">⚠️</span>
+      <p><strong>Overflow em ponto flutuante:</strong> Para somar números em ponto flutuante, os expoentes devem ser <strong>alinhados</strong> (igualados) antes de somar as mantissas.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     CAPÍTULO 5 — ORGANIZAÇÃO DE COMPUTADORES
+     ================================================================ -->
+<div class="chapter" id="cap5">
+  <div class="chapter-header">
+    <span class="chapter-num green">CAP 5</span>
+    <h2>Organização de Computadores</h2>
+  </div>
+
+  <div class="card">
+    <h3 class="green">🖥️ Os 3 Subsistemas do Computador</h3>
+    <div class="ops-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:0.6rem;padding:1rem;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">🧠</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--accent4);">CPU</div>
+        <div style="font-size:0.8rem;color:var(--muted);">Processa instruções</div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:0.6rem;padding:1rem;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">💾</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--accent4);">Memória</div>
+        <div style="font-size:0.8rem;color:var(--muted);">Armazena dados e programas</div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:0.6rem;padding:1rem;text-align:center;">
+        <div style="font-size:1.5rem;margin-bottom:0.4rem;">⌨️</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--accent4);">E/S</div>
+        <div style="font-size:0.8rem;color:var(--muted);">Entrada e Saída</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="green">🔩 Componentes da CPU</h3>
+    <ul>
+      <li><strong>ULA (Unidade Lógica e Aritmética):</strong> Executa operações matemáticas e lógicas</li>
+      <li><strong>PC (Program Counter / Contador de Programa):</strong> Aponta para o endereço da próxima instrução</li>
+      <li><strong>RI (Registrador de Instrução):</strong> Armazena a instrução atual em execução</li>
+      <li><strong>Unidade de Controle:</strong> Coordena e controla as demais unidades</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 class="green">⚙️ Ciclo de Máquina (Fetch-Decode-Execute)</h3>
+    <div class="mask-demo">
+      <div style="display:flex; justify-content:space-around; text-align:center; gap:1rem; flex-wrap:wrap;">
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--muted);margin-bottom:0.3rem;">FASE 1</div>
+          <div style="background:rgba(34,211,165,0.1);border:1px solid rgba(34,211,165,0.3);border-radius:0.5rem;padding:0.7rem 1.2rem;color:var(--accent4);font-weight:600;">Busca (Fetch)</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:0.3rem;">Busca instrução na memória</div>
+        </div>
+        <div style="color:var(--muted);align-self:center;font-size:1.2rem;">→</div>
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--muted);margin-bottom:0.3rem;">FASE 2</div>
+          <div style="background:rgba(34,211,165,0.1);border:1px solid rgba(34,211,165,0.3);border-radius:0.5rem;padding:0.7rem 1.2rem;color:var(--accent4);font-weight:600;">Decodificação</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:0.3rem;">Interpreta a instrução</div>
+        </div>
+        <div style="color:var(--muted);align-self:center;font-size:1.2rem;">→</div>
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--muted);margin-bottom:0.3rem;">FASE 3</div>
+          <div style="background:rgba(34,211,165,0.1);border:1px solid rgba(34,211,165,0.3);border-radius:0.5rem;padding:0.7rem 1.2rem;color:var(--accent4);font-weight:600;">Execução</div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:0.3rem;">Executa e grava resultado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 class="green">📊 Hierarquia de Memória</h3>
+    <p>Da mais rápida/cara para a mais lenta/barata:</p>
+    <div class="mask-demo">
+      <div style="display:flex;flex-direction:column;gap:0.5rem;">
+        <div style="background:rgba(0,229,255,0.15);border:1px solid rgba(0,229,255,0.3);border-radius:0.4rem;padding:0.5rem 1rem;font-family:'Space Mono',monospace;font-size:0.85rem;color:var(--accent);">1. Registradores — nanossegundos, poucos bytes</div>
+        <div style="background:rgba(0,229,255,0.1);border:1px solid rgba(0,229,255,0.2);border-radius:0.4rem;padding:0.5rem 1rem;font-family:'Space Mono',monospace;font-size:0.85rem;color:#7ecfdf;">2. Cache — muito rápida, regra 80-20</div>
+        <div style="background:rgba(0,229,255,0.06);border:1px solid rgba(0,229,255,0.12);border-radius:0.4rem;padding:0.5rem 1rem;font-family:'Space Mono',monospace;font-size:0.85rem;color:var(--muted);">3. RAM — memória principal</div>
+        <div style="background:rgba(0,229,255,0.02);border:1px solid var(--border);border-radius:0.4rem;padding:0.5rem 1rem;font-family:'Space Mono',monospace;font-size:0.85rem;color:#4a5a78;">4. Disco — lento, mas persistente</div>
+      </div>
+    </div>
+    <div class="callout info">
+      <span class="callout-icon">📌</span>
+      <p><strong>Regra 80-20 (Cache):</strong> 80% do tempo o processador acessa apenas 20% das instruções. O cache armazena justamente esse 20% mais usado.</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 class="green">Barramentos</h3>
+      <ul>
+        <li><strong>Barramento de Dados:</strong> Transporta os dados</li>
+        <li><strong>Barramento de Endereços:</strong> Transporta endereços de memória</li>
+        <li><strong>Barramento de Controle:</strong> Transporta sinais de controle</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="green">E/S: Interrupção vs DMA</h3>
+      <ul>
+        <li><strong>Interrupção:</strong> Dispositivo avisa a CPU quando termina</li>
+        <li><strong>DMA:</strong> Dispositivo acessa a memória diretamente, sem passar pela CPU (mais eficiente para grandes volumes)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 class="green">🔀 Pipelining</h3>
+      <p>Paraleliza as fases do ciclo de máquina. Enquanto instrução 1 está em execução, instrução 2 está sendo decodificada e instrução 3 está sendo buscada. Aumenta o throughput (vazão) do processador.</p>
+    </div>
+    <div class="card">
+      <h3 class="green">CISC vs RISC</h3>
+      <ul>
+        <li><strong>CISC:</strong> Instruções complexas, muitos modos de endereçamento. Ex: x86</li>
+        <li><strong>RISC:</strong> Instruções simples e uniformes, fácil pipeline. Ex: ARM</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- ================================================================
+     QUIZ FINAL
+     ================================================================ -->
+<div id="quiz">
+  <div class="container">
+    <div class="quiz-header">
+      <h2>🎯 Quiz Final</h2>
+      <p>20 questões cobrindo todos os capítulos. Responda e veja seu desempenho!</p>
+    </div>
+    <div id="quiz-questions"></div>
+    <div id="quiz-score"></div>
+    <button class="btn-quiz" id="btn-check" onclick="checkQuiz()">Ver Resultado</button>
+  </div>
+</div>
+
+<footer>Guia de Estudos · Introdução à Computação · Boa prova! 🚀</footer>
+
+<script>
+const questions = [
+  {
+    q: "Qual o valor máximo representável com 8 bits em sistema sem sinal?",
+    opts: ["127","255","256","512"],
+    ans: 1,
+    exp: "Fórmula: 2⁸ − 1 = 256 − 1 = 255."
+  },
+  {
+    q: "Ao converter decimal para outra base, qual técnica é usada?",
+    opts: ["Multiplicações sucessivas pela base","Divisões sucessivas pela base","Agrupamento de bits","Soma dos expoentes"],
+    ans: 1,
+    exp: "Divisões sucessivas pela base destino; os restos de baixo para cima formam o número convertido."
+  },
+  {
+    q: "Para converter binário em hexadecimal, como se agrupam os bits?",
+    opts: ["2 em 2","3 em 3","4 em 4","8 em 8"],
+    ans: 2,
+    exp: "Binário → Hexadecimal: grupos de 4 bits. Binário → Octal: grupos de 3 bits."
+  },
+  {
+    q: "O número binário 10111100 em hexadecimal é:",
+    opts: ["BC","CB","B2","AC"],
+    ans: 0,
+    exp: "1011 = B, 1100 = C → BC₁₆"
+  },
+  {
+    q: "Qual problema o complemento de dois resolve em relação à representação sinal-magnitude?",
+    opts: ["Permite representar números maiores","Elimina o problema dos dois zeros (+0 e −0)","Usa menos bits","Suporta ponto flutuante"],
+    ans: 1,
+    exp: "Sinal-magnitude cria dois zeros. Complemento de dois tem apenas um zero."
+  },
+  {
+    q: "Para obter o complemento de dois de um número, o processo correto é:",
+    opts: ["Inverter só o bit de sinal","Inverter todos os bits e somar 1","Somar 2 ao número original","Deslocar todos os bits à direita"],
+    ans: 1,
+    exp: "NOT em todos os bits + soma 1. Exemplo: +5 = 00000101 → NOT = 11111010 → +1 = 11111011 = −5"
+  },
+  {
+    q: "No padrão IEEE 754 (32 bits), o Bias utilizado no expoente é:",
+    opts: ["63","127","128","255"],
+    ans: 1,
+    exp: "Bias = 127 para precisão simples. Expoente armazenado = expoente real + 127."
+  },
+  {
+    q: "Qual operação lógica deve ser usada para ZERAR bits específicos de um padrão binário?",
+    opts: ["OR","XOR","AND","NOT"],
+    ans: 2,
+    exp: "AND com máscara: coloque 0 onde quer zerar, 1 onde quer preservar."
+  },
+  {
+    q: "Qual operação lógica deve ser usada para SETAR (ligar) bits específicos?",
+    opts: ["AND","OR","XOR","NOT"],
+    ans: 1,
+    exp: "OR com máscara: coloque 1 onde quer ligar, 0 onde quer preservar."
+  },
+  {
+    q: "Qual operação lógica deve ser usada para INVERTER bits específicos?",
+    opts: ["AND","OR","XOR","NOT"],
+    ans: 2,
+    exp: "XOR com máscara: coloque 1 nas posições que quer inverter, 0 nas demais."
+  },
+  {
+    q: "Dado o byte 10101010, aplica-se AND com a máscara 00001111. Qual o resultado?",
+    opts: ["00001010","10100000","11111010","00001111"],
+    ans: 0,
+    exp: "AND bit a bit: 1010 1010 AND 0000 1111 = 0000 1010. Os 4 bits da esquerda foram zerados."
+  },
+  {
+    q: "Dado o byte 10100000, aplica-se OR com a máscara 00001111. Qual o resultado?",
+    opts: ["10100000","10101111","00001111","11111111"],
+    ans: 1,
+    exp: "OR liga os bits: 10100000 OR 00001111 = 10101111."
+  },
+  {
+    q: "Dado o byte 11110000, aplica-se XOR com a máscara 00001111. Qual o resultado?",
+    opts: ["11110000","00001111","11111111","00000000"],
+    ans: 2,
+    exp: "XOR: 1111 0000 XOR 0000 1111 = 1111 1111. Cada bit diferente = 1."
+  },
+  {
+    q: "O resultado de XOR entre bits iguais (0 XOR 0 ou 1 XOR 1) é sempre:",
+    opts: ["1","0","Igual ao primeiro bit","Igual ao segundo bit"],
+    ans: 1,
+    exp: "XOR = detector de diferença. Bits iguais → 0. Bits diferentes → 1."
+  },
+  {
+    q: "No deslocamento aritmético à direita, o que é inserido à esquerda?",
+    opts: ["Sempre 0","Sempre 1","Cópia do bit de sinal","O bit que saiu pela direita"],
+    ans: 2,
+    exp: "O deslocamento aritmético preserva o sinal, inserindo cópia do bit mais significativo."
+  },
+  {
+    q: "Qual a sequência correta do ciclo de máquina da CPU?",
+    opts: ["Execução → Busca → Decodificação","Busca → Execução → Decodificação","Decodificação → Busca → Execução","Busca → Decodificação → Execução"],
+    ans: 3,
+    exp: "Fetch (Busca) → Decode (Decodificação) → Execute (Execução)."
+  },
+  {
+    q: "O pipelining na CPU tem como objetivo principal:",
+    opts: ["Aumentar o tamanho da memória cache","Paralelizar as fases do ciclo de instrução","Reduzir o número de registradores","Diminuir a frequência do processador"],
+    ans: 1,
+    exp: "Pipelining sobrepõe as fases: enquanto instrução N executa, N+1 decodifica e N+2 é buscada."
+  },
+  {
+    q: "A regra 80-20 da memória cache indica que:",
+    opts: ["80% da memória é cache","80% do tempo acessa 20% das instruções","20% das instruções ocupam 80% do cache","A cache é 80% mais lenta que a RAM"],
+    ans: 1,
+    exp: "Princípio da localidade: 80% do tempo de processamento acessa 20% do espaço de instruções."
+  },
+  {
+    q: "Qual a diferença entre CISC e RISC?",
+    opts: ["CISC é mais rápido que RISC","RISC usa instruções complexas; CISC usa simples","CISC usa instruções complexas; RISC usa instruções simples e uniformes","Não há diferença prática"],
+    ans: 2,
+    exp: "CISC = Complex Instruction Set Computing (muitas instruções complexas). RISC = Reduced (poucas, simples, pipeline-friendly)."
+  },
+  {
+    q: "No DMA (Direct Memory Access), qual a vantagem em relação às interrupções?",
+    opts: ["É mais simples de implementar","O dispositivo acessa a memória diretamente sem sobrecarregar a CPU","A CPU controla cada byte transferido","Usa menos memória"],
+    ans: 1,
+    exp: "DMA libera a CPU: o controlador de E/S transfere grandes blocos de dados diretamente na memória, avisando a CPU só ao terminar."
+  }
+];
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-questions');
+  container.innerHTML = '';
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.id = `qq${i}`;
+    div.innerHTML = `
+      <div class="quiz-num">QUESTÃO ${String(i+1).padStart(2,'0')} / ${questions.length}</div>
+      <div class="quiz-text">${q.q}</div>
+      <div class="quiz-opts" id="opts${i}">
+        ${q.opts.map((o,j) => `<button class="quiz-opt" data-q="${i}" data-a="${j}" onclick="selectOpt(this)">${String.fromCharCode(65+j)}) ${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb${i}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+let selected = {};
+
+function selectOpt(btn) {
+  const q = btn.dataset.q;
+  const a = parseInt(btn.dataset.a);
+  if (selected[q] !== undefined) return;
+  selected[q] = a;
+  const opts = document.querySelectorAll(`#opts${q} .quiz-opt`);
+  opts.forEach(o => o.disabled = true);
+  const correct = questions[q].ans;
+  const fb = document.getElementById(`fb${q}`);
+  if (a === correct) {
+    btn.classList.add('selected-correct');
+    fb.textContent = `✅ Correto! ${questions[q].exp}`;
+    fb.className = 'quiz-feedback show ok';
+    document.getElementById(`qq${q}`).classList.add('correct');
+  } else {
+    btn.classList.add('selected-wrong');
+    opts[correct].classList.add('show-correct');
+    fb.textContent = `❌ Errado. ${questions[q].exp}`;
+    fb.className = 'quiz-feedback show nok';
+    document.getElementById(`qq${q}`).classList.add('wrong');
+  }
+}
+
+function checkQuiz() {
+  let score = 0;
+  questions.forEach((q,i) => {
+    if (selected[i] === q.ans) score++;
+  });
+  const scoreDiv = document.getElementById('quiz-score');
+  const pct = Math.round(score/questions.length*100);
+  let msg = pct >= 90 ? '🏆 Arrasou! Tá pronto pra prova!' : pct >= 70 ? '✅ Muito bem! Revise os erros.' : pct >= 50 ? '⚠️ Tem potencial! Estude mais os pontos fracos.' : '📚 Precisa revisar mais. Vai lá que dá!';
+  let color = pct >= 90 ? 'var(--success)' : pct >= 70 ? 'var(--accent)' : pct >= 50 ? 'var(--highlight)' : 'var(--danger)';
+  scoreDiv.style.display = 'block';
+  scoreDiv.innerHTML = `
+    <h3 style="color:${color}">${score} / ${questions.length} (${pct}%)</h3>
+    <p style="color:var(--muted);margin-bottom:1rem;">${msg}</p>
+    <div class="progress-bar" style="max-width:300px;margin:0 auto 1rem;height:8px;">
+      <div class="progress-fill" style="width:${pct}%;background:${color};"></div>
+    </div>
+    <button class="btn-restart" onclick="restartQuiz()">🔄 Reiniciar Quiz</button>
+  `;
+  document.getElementById('btn-check').style.display = 'none';
+}
+
+function restartQuiz() {
+  selected = {};
+  document.getElementById('quiz-score').style.display = 'none';
+  document.getElementById('btn-check').style.display = 'block';
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
